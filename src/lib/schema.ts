@@ -110,7 +110,7 @@ export const deliveryServiceSchema = () => ({
  * App listings.
  *
  * ── aggregateRating is deliberately ABSENT ───────────────────────────────────
- * The homepage displays "4.8★ RATING" and "200+ DOWNLOADS", but the App Store
+ * The homepage displays "4.6★ RATING" and "4,000+ DOWNLOADS", but the App Store
  * listing (id6780561961) shows 5.0 from only 2 ratings, and the Play Store figure
  * has not been confirmed from Play Console. Publishing an AggregateRating whose
  * ratingCount is not genuine, verifiable and visible on the page is a direct

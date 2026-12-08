@@ -698,9 +698,9 @@ export const HomePage: React.FC = () => {
       </div>
     </div>
     <div className="stats-strip reveal">
-      <div className="stat"><span className="n" data-target="6000">0</span><span className="l">RESTAURANT PARTNERS</span></div>
-      <div className="stat"><span className="n" data-target="200">0</span><span className="l">DOWNLOADS</span></div>
-      <div className="stat"><span className="n">4.8★</span><span className="l">RATING</span></div>
+      <div className="stat"><span className="n" data-target="5000">0</span><span className="l">RESTAURANT PARTNERS</span></div>
+      <div className="stat"><span className="n" data-target="4000">0</span><span className="l">DOWNLOADS</span></div>
+      <div className="stat"><span className="n">4.6★</span><span className="l">RATING</span></div>
     </div>
     <p className="bottom-line reveal">Join the ones who already <span className="hl">made the switch.</span></p>
   </div>
