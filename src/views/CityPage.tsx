@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { PageHero } from '../components/PageHero';
 import { Footer } from '../components/Footer';
+import { BlogCard } from '../components/BlogCard';
 import { Link } from '../router';
 import { cities, type City } from '@/content/locations';
 import { cuisines } from '@/content/cuisines';
@@ -152,14 +153,7 @@ export const CityPage: React.FC<{ city: City }> = ({ city }) => {
               <h2 className="article-subheading">Reading on {city.name}</h2>
               <div className="blog-grid">
                 {cityArticles.map((article) => (
-                  <div key={article.id} className="blog-card" data-cat={article.category}>
-                    <span className="tag">{article.tag}</span>
-                    <h4>{article.title}</h4>
-                    <p>{article.directAnswer}</p>
-                    <Link to={`/blog/${article.id}`} className="read-more">
-                      Read More →
-                    </Link>
-                  </div>
+                  <BlogCard key={article.id} article={article} />
                 ))}
               </div>
             </section>

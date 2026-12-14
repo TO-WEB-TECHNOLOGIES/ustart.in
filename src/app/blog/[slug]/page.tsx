@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   return buildMetadata({
-    title: article.title,
+    title: article.metaTitle ?? article.title,
     description: article.description,
     path: `/blog/${article.id}`,
     type: 'article',

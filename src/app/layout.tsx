@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope } from 'next/font/google';
+import { Manrope, Newsreader } from 'next/font/google';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { RouteLoader } from '@/components/RouteLoader';
 import { JsonLd } from '@/components/JsonLd';
@@ -18,6 +18,19 @@ const manrope = Manrope({
   weight: ['200', '300', '400', '500', '600', '700', '800'],
   variable: '--font-manrope',
   display: 'swap',
+});
+
+/**
+ * Reading serif for blog post bodies only. preload:false so the other ~400
+ * pages never fetch it - the browser loads it on the first page that uses it.
+ */
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -63,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={manrope.variable}>
+    <html lang="en-IN" className={`${manrope.variable} ${newsreader.variable}`}>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's
           cz-shortcut-listen) add attributes to <body> before React hydrates.
           Applies to this element's own attributes only, not its children. */}

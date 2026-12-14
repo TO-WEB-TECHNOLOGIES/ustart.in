@@ -5,7 +5,14 @@ import { Header } from '../components/Header';
 import { PageHero } from '../components/PageHero';
 import { Footer } from '../components/Footer';
 import { Link } from '../router';
-import { articles, ARTICLE_CATEGORIES } from '@/content/blog';
+import { BlogCard } from '../components/BlogCard';
+import {
+  articles,
+  articlesByNewest,
+  ARTICLE_CATEGORIES,
+  formatArticleDate,
+  readingTime,
+} from '@/content/blog';
 
 /**
  * Blog index.
@@ -24,7 +31,7 @@ export const BlogPage: React.FC = () => {
   useEffect(() => {
     // Re-initialize scroll reveal observer for blog page elements
     const revealEls = document.querySelectorAll(
-      '.reveal, .reveal-tilt, .reveal-scale, .reveal-stamp, .reveal-left, .reveal-right, .reveal-pop, .reveal-flip, .sv-reveal, .sv-reveal-tilt, .sv-reveal-pop, .el-reveal, .dlx-reveal, .dlx-reveal-left, .dlx-reveal-right'
+      '.reveal, .blog-grid-stagger, .reveal-tilt, .reveal-scale, .reveal-stamp, .reveal-left, .reveal-right, .reveal-pop, .reveal-flip, .sv-reveal, .sv-reveal-tilt, .sv-reveal-pop, .el-reveal, .dlx-reveal, .dlx-reveal-left, .dlx-reveal-right'
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -50,8 +57,11 @@ export const BlogPage: React.FC = () => {
     (e.target as HTMLFormElement).reset();
   };
 
+  // Newest first, so the index reads like a living publication rather than a fixed list.
   const filteredArticles =
-    activeCategory === 'All' ? articles : articles.filter((a) => a.category === activeCategory);
+    activeCategory === 'All'
+      ? articlesByNewest
+      : articlesByNewest.filter((a) => a.category === activeCategory);
 
   /**
    * Every article card is rendered into the DOM and the overflow is hidden with a
@@ -97,6 +107,13 @@ export const BlogPage: React.FC = () => {
               </div>
               <div className="featured-post-text">
                 <span className="tag">📌 FEATURED · MOST-ASKED QUESTION</span>
+                <p className="featured-post-meta">
+                  <time dateTime={featuredArticle.publishedAt}>
+                    {formatArticleDate(featuredArticle.publishedAt)}
+                  </time>
+                  <span aria-hidden="true"> · </span>
+                  {readingTime(featuredArticle)} min read
+                </p>
                 <h3>{featuredArticle.title}</h3>
                 <p>{featuredArticle.introduction[0]}</p>
                 <Link to={`/blog/${featuredArticle.id}`} className="read-more">
@@ -108,43 +125,41 @@ export const BlogPage: React.FC = () => {
         )}
 
         {/* ===== CATEGORY FILTERS ===== */}
-        <div className="blog-filters reveal">
-          <span
-            className={`blog-filter-pill ${activeCategory === 'All' ? 'active' : ''}`}
-            onClick={() => { setActiveCategory('All'); setBlogExpanded(false); }}
-          >
-            All Articles ({articles.length})
-          </span>
-          {ARTICLE_CATEGORIES.map((category) => (
-            <span
-              key={category}
-              className={`blog-filter-pill ${activeCategory === category ? 'active' : ''}`}
-              onClick={() => { setActiveCategory(category); }}
-            >
-              {category}
-            </span>
-          ))}
+        <div className="blog-filters reveal" role="group" aria-label="Filter articles by category">
+          {(['All', ...ARTICLE_CATEGORIES] as const).map((category) => {
+            const count =
+              category === 'All'
+                ? articles.length
+                : articles.filter((a) => a.category === category).length;
+            const active = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                className={`blog-filter-pill${active ? ' active' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  setActiveCategory(category);
+                  if (category === 'All') setBlogExpanded(false);
+                }}
+              >
+                {category === 'All' ? 'All Articles' : category}
+                <span className="blog-filter-count">{count}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* ===== BLOG GRID ===== */}
         <div className="wrap">
-          <div className="blog-grid" style={{ marginBottom: "0" }}>
+          <div className="blog-grid blog-grid-stagger">
             {filteredArticles.map((article, idx) => (
-              <div
+              <BlogCard
                 key={article.id}
-                className={`blog-card reveal-tilt ${article.delayClass || 'd1'}${
-                  isCollapsed && idx >= visibleCount ? ' blog-card-hidden' : ''
-                }`}
-                data-cat={article.category}
-                style={{ "--r": article.tilt || "0deg" } as React.CSSProperties}
-              >
-                <span className="tag">{article.tag}</span>
-                <h4>{article.title}</h4>
-                <p>{article.directAnswer}</p>
-                <Link to={`/blog/${article.id}`} className="read-more">
-                  Read More →
-                </Link>
-              </div>
+                article={article}
+                index={idx}
+                hidden={isCollapsed && idx >= visibleCount}
+              />
             ))}
           </div>
 

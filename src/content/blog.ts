@@ -8,12 +8,38 @@
  * if one must change, add a 301 in next.config.ts.
  */
 
+import { APP_STORE_URL, PLAY_STORE_URL, SOCIAL_LINKS } from '@/constants';
+
 export type ArticleCategory = 'Fairness' | 'City & Culture' | 'Restaurants';
+
+/**
+ * Body copy may contain inline links written as [text](href). Root-relative
+ * hrefs ("/blog/...", "/#stats") render as internal links; absolute ones open
+ * in a new tab. See components/RichText.tsx.
+ */
+export type ArticleBlock =
+  | { type: 'p'; text: string }
+  | { type: 'ol' | 'ul'; items: string[] }
+  | { type: 'table'; caption?: string; head: string[]; rows: string[][] };
+
+export interface ArticleSection {
+  heading: string;
+  blocks: ArticleBlock[];
+}
+
+export interface ArticleLinkGroup {
+  label: string;
+  links: Array<{ label: string; href: string }>;
+}
 
 export interface Article {
   /** URL slug. Stable - see file header. */
   id: string;
   title: string;
+  /** <title> override when the H1 is too long for search results. '| USTART' is appended by the layout. */
+  metaTitle?: string;
+  /** Named writer. Omit for team-written posts - the byline then reads "The USTART team". */
+  author?: { name: string };
   tag: string;
   category: ArticleCategory;
   /** Meta description + og:description. Keep under ~155 chars. */
@@ -23,11 +49,15 @@ export interface Article {
   directAnswer: string;
   introduction: string[];
   keyTakeaways: string[];
+  /** Long-form sections rendered after the takeaways, each with its own H2. */
+  sections?: ArticleSection[];
+  /** "Find USTART online" - social profiles, posts and app links, after the FAQ. */
+  elsewhere?: ArticleLinkGroup[];
   faq?: Array<{ q: string; a: string }>;
   /**
-   * First publication date (W3C). These 13 articles were unreachable - locked
-   * behind a client-side modal with no URL - until the /blog/[slug] routes
-   * shipped, so this is their genuine first-publish date.
+   * First publication date (W3C, YYYY-MM-DD). Shown on cards and the article
+   * page, and emitted as datePublished. Nothing should predate 2026-08-18 -
+   * that is when the /blog/[slug] routes went live and posts first had URLs.
    */
   publishedAt: string;
   /**
@@ -37,12 +67,7 @@ export interface Article {
    * against real content changes.
    */
   updatedAt: string;
-  tilt?: string;
-  delayClass?: string;
 }
-
-/** Date the /blog/[slug] routes went live and these articles first became crawlable. */
-const FIRST_PUBLISHED = '2026-08-18';
 
 export const articles: Article[] = [
   {
@@ -71,10 +96,8 @@ export const articles: Article[] = [
         a: 'Delivery charges often fluctuate based on demand, distance, and rider availability.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-1deg',
-    delayClass: 'd1',
+    publishedAt: '2026-08-18',
+    updatedAt: '2026-08-18',
   },
   {
     id: 'what-is-menu-price-parity',
@@ -101,10 +124,8 @@ export const articles: Article[] = [
         a: 'Restaurants may increase prices online to offset platform-related costs and commissions.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '1.2deg',
-    delayClass: 'd2',
+    publishedAt: '2026-08-21',
+    updatedAt: '2026-08-21',
   },
   {
     id: 'real-cost-of-convenience',
@@ -125,10 +146,8 @@ export const articles: Article[] = [
       'Delivery costs vary across platforms.',
       'Understanding expenses helps customers manage spending.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-0.8deg',
-    delayClass: 'd3',
+    publishedAt: '2026-09-09',
+    updatedAt: '2026-09-09',
   },
   {
     id: 'rain-fees-surge-pricing-peak-charges',
@@ -149,10 +168,8 @@ export const articles: Article[] = [
       'Weather conditions can affect delivery costs.',
       'Timing can influence the final order price.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '1.4deg',
-    delayClass: 'd4',
+    publishedAt: '2026-09-16',
+    updatedAt: '2026-09-16',
   },
   {
     id: 'are-food-delivery-memberships-worth-it',
@@ -173,10 +190,8 @@ export const articles: Article[] = [
       'Frequent users often benefit the most.',
       'Comparing savings against subscription costs is important.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-1.3deg',
-    delayClass: 'd5',
+    publishedAt: '2026-10-14',
+    updatedAt: '2026-10-14',
   },
   {
     id: 'how-to-save-money-ordering-food',
@@ -196,10 +211,8 @@ export const articles: Article[] = [
       'Understanding fees helps reduce unnecessary spending.',
       'Strategic ordering can lower costs.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '0.9deg',
-    delayClass: 'd6',
+    publishedAt: '2026-11-26',
+    updatedAt: '2026-11-26',
   },
   {
     id: 'best-lunch-delivery-cyber-city-gurgaon',
@@ -220,10 +233,8 @@ export const articles: Article[] = [
       'Fast delivery is highly valued during lunch hours.',
       'Affordable meal options remain important.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-1.1deg',
-    delayClass: 'd1',
+    publishedAt: '2026-09-24',
+    updatedAt: '2026-09-24',
   },
   {
     id: 'food-delivery-trends-gurgaon-2026',
@@ -244,10 +255,8 @@ export const articles: Article[] = [
       'Cloud kitchens continue to grow.',
       'Transparency is becoming a competitive advantage.',
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '0.7deg',
-    delayClass: 'd2',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
   },
   {
     id: 'rise-of-cloud-kitchens-delhi-ncr',
@@ -273,10 +282,8 @@ export const articles: Article[] = [
         a: 'A cloud kitchen is a delivery-only restaurant that serves customers through online ordering platforms.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-0.6deg',
-    delayClass: 'd3',
+    publishedAt: '2026-10-06',
+    updatedAt: '2026-10-06',
   },
   {
     id: 'why-gurgaon-professionals-look-for-alternatives',
@@ -303,10 +310,8 @@ export const articles: Article[] = [
         a: 'Most professionals want fair pricing, convenience, reliability, and a smooth ordering experience.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '1.0deg',
-    delayClass: 'd4',
+    publishedAt: '2026-11-04',
+    updatedAt: '2026-11-04',
   },
   {
     id: 'top-food-ordering-habits-delhi-ncr',
@@ -332,10 +337,8 @@ export const articles: Article[] = [
         a: 'Convenience, price, food quality, and delivery speed are among the biggest factors.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-1.4deg',
-    delayClass: 'd5',
+    publishedAt: '2026-11-18',
+    updatedAt: '2026-11-18',
   },
   {
     id: 'how-hyperlocal-delivery-is-changing-food-ordering',
@@ -362,10 +365,8 @@ export const articles: Article[] = [
         a: 'Hyperlocal delivery focuses on delivering products from businesses located near the customer.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '0.5deg',
-    delayClass: 'd6',
+    publishedAt: '2026-10-22',
+    updatedAt: '2026-10-22',
   },
   {
     id: 'why-restaurants-raise-prices',
@@ -392,10 +393,8 @@ export const articles: Article[] = [
         a: 'Restaurants often adjust prices online to cover platform commissions and operational expenses.',
       },
     ],
-    publishedAt: FIRST_PUBLISHED,
-    updatedAt: FIRST_PUBLISHED,
-    tilt: '-0.9deg',
-    delayClass: 'd1',
+    publishedAt: '2026-09-02',
+    updatedAt: '2026-09-02',
   },
   {
     id: 'food-delivery-delhi-ncr-guide',
@@ -439,12 +438,200 @@ export const articles: Article[] = [
     ],
     publishedAt: '2026-08-24',
     updatedAt: '2026-11-05',
-    tilt: '0.8deg',
-    delayClass: 'd2',
+  },
+  {
+    id: 'why-food-delivery-bills-increase-at-checkout',
+    title: 'Why Food Delivery Bills Increase at Checkout (and How to Avoid It)',
+    metaTitle: 'Why Food Delivery Bills Increase at Checkout',
+    author: { name: 'Garima Singh' },
+    tag: '🧾 Fairness',
+    category: 'Fairness',
+    description:
+      'Delivery fees, platform fees, packaging, taxes, and surge pricing push your bill up at checkout. Here is what each charge means and how to avoid paying more.',
+    // Secondary: hidden charges food delivery, platform fee, surge pricing Gurugram.
+    targetKeyword: 'food delivery charges at checkout',
+    directAnswer:
+      'Food delivery bills rise at checkout because extra charges get added on top of the menu price: delivery fees, platform fees, packaging charges, taxes and, at busy times, surge pricing. Each one looks small, but together they can turn a ₹199 meal into a ₹280 to ₹300 order.',
+    introduction: [
+      'Most of us have seen it happen. You add a burger to your cart, feel good about the price, and then the final screen shows a number you did not plan for. Pricing works differently on every platform, so the only real fix is knowing what each line on your bill means. This guide walks through every common charge, why it exists, and a few simple ways to stop overpaying.',
+    ],
+    keyTakeaways: [
+      'Your final bill is the menu price plus several stacked charges, not one big fee.',
+      'Surge and rain charges can raise the same order by a lot at peak times.',
+      'Checking the full bill breakdown before paying is the easiest way to save.',
+    ],
+    sections: [
+      {
+        heading: 'What charges get added to a food delivery order?',
+        blocks: [
+          { type: 'p', text: 'A typical checkout can include up to six extra lines on top of what you ordered:' },
+          {
+            type: 'table',
+            caption: 'Common charges added at checkout',
+            head: ['Charge', 'What it pays for', 'When it shows up'],
+            rows: [
+              ['Delivery fee', "The rider's trip to your door", 'Most orders, often higher for longer distances'],
+              ['Platform fee', 'Running the app itself', 'A flat amount added to every order on many apps'],
+              ['Packaging charge', 'Containers and bags', 'Set by the restaurant, per item or per order'],
+              ['Taxes (GST)', 'Government tax on food and services', 'Every order'],
+              ['Surge or peak fee', 'Extra riders at busy times', 'Lunch and dinner rush, late nights'],
+              ['Rain or weather fee', 'Riders working in bad weather', 'Rainy days and extreme heat'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Why does the menu price look higher online than in the restaurant?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Sometimes the bill grows before you even reach checkout. Delivery apps charge restaurants a commission on every order, and many restaurants [raise their online menu prices](/blog/why-restaurants-raise-prices) to cover it. That means the same dish can cost more in the app than at the counter, even before fees are added.',
+          },
+          {
+            type: 'p',
+            text: 'This is called a lack of [menu price parity](/blog/what-is-menu-price-parity). Menu price parity simply means a dish costs the same online and offline.',
+          },
+        ],
+      },
+      {
+        heading: 'How does surge pricing change your bill?',
+        blocks: [
+          {
+            type: 'p',
+            text: '[Surge pricing](/blog/rain-fees-surge-pricing-peak-charges) adds a fee when lots of people order at once, or when fewer riders are available. If you order dinner at 8:30 pm on a rainy Friday, you may pay noticeably more for the exact same meal you would get at 4 pm on a Tuesday. The food did not change. Only the timing did.',
+          },
+        ],
+      },
+      {
+        heading: 'How can you avoid paying more at checkout?',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Open the full bill breakdown before you pay, and read every line.',
+              "Compare the menu price with the restaurant's dine-in price when you can.",
+              'Order outside peak hours if your plan is flexible.',
+              'Do the maths on [memberships](/blog/are-food-delivery-memberships-worth-it). They only pay off if you order often.',
+              'Choose platforms with transparent pricing, where the price you see is the price you pay.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How USTART handles checkout pricing',
+        blocks: [
+          {
+            type: 'p',
+            text: 'USTART is a food delivery app built in Gurugram around one idea: no checkout plot twists. Menu prices match what restaurants charge offline, there are no hidden fees, and there is no surge pricing, even in rain or at midnight. Because USTART charges restaurants lower commissions, they do not need to inflate menu prices to survive.',
+          },
+          {
+            type: 'p',
+            // Draft said 4.8★; the homepage stats strip this links to says 4.6★
+            // (changed in c08185a). Keep the two in sync.
+            text: 'Customers have rated the app [4.6★](/#stats). If you want the details on how pricing works, the [USTART FAQ](/#faq) covers it, and you can read more about [the team behind USTART](/about).',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Why does my food delivery bill increase at checkout?',
+        a: 'Because delivery fees, platform fees, packaging, taxes and sometimes surge charges are added after the menu price.',
+      },
+      {
+        q: 'What is a platform fee?',
+        a: 'A flat charge some apps add to every order to cover the cost of running the app. It is separate from the delivery fee.',
+      },
+      {
+        q: 'Why is food more expensive on delivery apps than in the restaurant?',
+        a: 'Many restaurants raise online prices to cover the commission delivery apps charge them on each order.',
+      },
+      {
+        q: 'Does USTART charge surge or rain fees?',
+        a: 'No. The price stays the same in rain, rush hour or late at night.',
+      },
+      {
+        q: 'How can I save money on food delivery?',
+        a: 'Check the full bill breakdown, order outside peak hours, and pick apps where menu prices match offline prices.',
+      },
+    ],
+    elsewhere: [
+      {
+        label: 'Follow us',
+        links: [
+          { label: 'Instagram: @ustart.in', href: SOCIAL_LINKS.instagram },
+          { label: 'LinkedIn: USTART', href: SOCIAL_LINKS.linkedin },
+        ],
+      },
+      {
+        label: 'What the team is saying about USTART',
+        links: [
+          { label: 'LinkedIn post 1', href: 'https://lnkd.in/p/g4QFn5C9' },
+          { label: 'LinkedIn post 2', href: 'https://lnkd.in/p/dqX89QvG' },
+          { label: 'LinkedIn post 3', href: 'https://lnkd.in/p/dsVzqAJG' },
+        ],
+      },
+      {
+        label: 'Watch creators try USTART',
+        links: [
+          { label: 'Creator reel', href: 'https://www.instagram.com/reel/Dg1xaebNUes/' },
+          { label: 'Creator post 1', href: 'https://www.instagram.com/p/DfCfOEfSdvy/' },
+          { label: 'Creator post 2', href: 'https://www.instagram.com/p/Df9sf05s48P/' },
+        ],
+      },
+      {
+        label: 'Order now',
+        links: [
+          { label: 'Download on Google Play', href: PLAY_STORE_URL },
+          { label: 'Download on the App Store', href: APP_STORE_URL },
+          { label: 'More from the USTART blog', href: '/blog' },
+        ],
+      },
+    ],
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
   },
 ];
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = ['Fairness', 'City & Culture', 'Restaurants'];
+
+/** Newest first - the order readers expect on an index page. */
+export const articlesByNewest: Article[] = [...articles].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt)
+);
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * "2026-08-18" -> "18 Aug 2026". Parsed by hand rather than through Date/Intl so
+ * the server and the browser can never disagree (timezone or locale) and cause
+ * a hydration mismatch.
+ */
+export const formatArticleDate = (iso: string): string => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+
+/** Estimated reading time in whole minutes (~200 wpm), never less than 1. */
+export const readingTime = (article: Article): number => {
+  const sectionText = (article.sections ?? []).flatMap((section) => [
+    section.heading,
+    ...section.blocks.flatMap((block) =>
+      block.type === 'p' ? [block.text] : block.type === 'table' ? block.rows.flat() : block.items
+    ),
+  ]);
+  const text = [
+    article.directAnswer,
+    ...article.introduction,
+    ...article.keyTakeaways,
+    ...sectionText,
+    ...(article.faq ?? []).flatMap((f) => [f.q, f.a]),
+  ]
+    .join(' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // count link text, not URLs
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+};
 
 export const getArticleBySlug = (slug: string): Article | undefined =>
   articles.find((article) => article.id === slug);

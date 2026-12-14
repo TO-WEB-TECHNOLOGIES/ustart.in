@@ -215,6 +215,7 @@ export const articleSchema = (article: {
   description: string;
   publishedAt: string;
   updatedAt: string;
+  author?: { name: string };
 }) => ({
   '@type': 'BlogPosting',
   '@id': `${absoluteUrl(`/blog/${article.id}`)}/#article`,
@@ -223,7 +224,9 @@ export const articleSchema = (article: {
   datePublished: article.publishedAt,
   dateModified: article.updatedAt,
   inLanguage: 'en-IN',
-  author: { '@id': ORG_ID },
+  author: article.author
+    ? { '@type': 'Person', name: article.author.name, worksFor: { '@id': ORG_ID } }
+    : { '@id': ORG_ID },
   publisher: { '@id': ORG_ID },
   isPartOf: { '@id': WEBSITE_ID },
   mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(`/blog/${article.id}`) },

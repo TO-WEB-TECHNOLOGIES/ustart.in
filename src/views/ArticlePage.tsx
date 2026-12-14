@@ -2,11 +2,23 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { PageHero } from '../components/PageHero';
 import { Footer } from '../components/Footer';
+import { BlogCard } from '../components/BlogCard';
+import { ReadingProgress } from '../components/ReadingProgress';
+import { RichText, SmartLink } from '../components/RichText';
+import { isExternal } from '@/lib/links';
 import { Link } from '../router';
 import type { Article } from '@/content/blog';
-import { getRelatedArticles } from '@/content/blog';
+import { getRelatedArticles, formatArticleDate, readingTime } from '@/content/blog';
 import { cities } from '@/content/locations';
 import { APP_DOWNLOAD_URL } from '@/constants';
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
 /**
  * Single article view. Server component on purpose - the body copy must be in the
@@ -19,69 +31,193 @@ export const ArticlePage: React.FC<{ article: Article }> = ({ article }) => {
     <div className="about-page-wrapper">
       <Header variant="overlay" />
 
+      <ReadingProgress targetSelector=".post-body" />
+
       <PageHero
         kicker={article.tag}
         title={<>{article.title}</>}
-        subtitle={article.directAnswer}
+        subtitle={article.description}
         focal="center 25%"
         tint="rgba(83,153,135,0.20)"
       />
 
-      <article className="blog-listing-section">
-        <div className="wrap article-body">
+      <article className="blog-listing-section post">
+        <div className="post-column">
           {/* Breadcrumb - mirrors the BreadcrumbList JSON-LD on this page */}
-          <nav className="article-breadcrumb" aria-label="Breadcrumb">
+          <nav className="post-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
-            <span aria-hidden="true"> › </span>
+            <span aria-hidden="true">/</span>
             <Link to="/blog">Blog</Link>
-            <span aria-hidden="true"> › </span>
-            <span>{article.title}</span>
+            <span aria-hidden="true">/</span>
+            <span>{article.category}</span>
           </nav>
 
-          <div className="article-direct-answer-box">
-            <div className="direct-answer-badge">
-              <span>⚡</span> Direct Answer
+          {/* Byline. Visible dates match datePublished / dateModified in the Article JSON-LD. */}
+          <div className="post-byline">
+            <span className="post-avatar" aria-hidden="true">
+              {article.author ? (
+                <span className="post-avatar-initials">{initials(article.author.name)}</span>
+              ) : (
+                <img src="/favicon.svg" alt="" width={22} height={22} />
+              )}
+            </span>
+            <div>
+              <p className="post-byline-name">
+                {article.author ? (
+                  <>
+                    {article.author.name}
+                    <span className="post-byline-org"> · USTART, Gurugram</span>
+                  </>
+                ) : (
+                  'The USTART team, Gurugram'
+                )}
+              </p>
+              <p className="post-byline-meta">
+                <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
+                {article.updatedAt !== article.publishedAt && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    Updated{' '}
+                    <time dateTime={article.updatedAt}>{formatArticleDate(article.updatedAt)}</time>
+                  </>
+                )}
+                <span aria-hidden="true"> · </span>
+                {readingTime(article)} min read
+              </p>
             </div>
-            <p className="direct-answer-text">{article.directAnswer}</p>
           </div>
 
-          <section className="article-intro-section">
-            <h2 className="article-subheading">Introduction</h2>
-            {article.introduction.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </section>
-
-          {article.keyTakeaways.length > 0 && (
-            <section className="article-takeaways-box">
-              <h2 className="article-subheading">📌 Key Takeaways</h2>
-              <ul className="article-takeaways-list">
-                {article.keyTakeaways.map((takeaway, idx) => (
-                  <li key={idx}>
-                    <span className="takeaway-bullet">✓</span>
-                    <span>{takeaway}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="post-body">
+            {/* The short answer, set as a pull quote rather than a boxed callout. */}
+            <section className="post-answer" aria-labelledby="post-answer-label">
+              <p id="post-answer-label" className="post-label">The short answer</p>
+              <p className="post-answer-text">{article.directAnswer}</p>
             </section>
-          )}
 
-          {article.faq && article.faq.length > 0 && (
-            <section className="article-faq-section">
-              <h2 className="article-subheading">❓ Frequently Asked Questions</h2>
-              <div className="article-faq-list">
-                {article.faq.map((faqItem, idx) => (
-                  <div key={idx} className="article-faq-item">
-                    <h3 className="faq-question">{faqItem.q}</h3>
-                    <p className="faq-answer">{faqItem.a}</p>
+            <section className="post-prose">
+              {article.introduction.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </section>
+
+            {article.keyTakeaways.length > 0 && (
+              <section className="post-takeaways" aria-labelledby="post-takeaways-heading">
+                <h2 id="post-takeaways-heading" className="post-heading">
+                  Worth remembering
+                </h2>
+                <ol>
+                  {article.keyTakeaways.map((takeaway, idx) => (
+                    <li key={idx}>
+                      <span className="post-takeaway-num" aria-hidden="true">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{takeaway}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {article.sections?.map((section, sIdx) => (
+              <section key={sIdx} className="post-section">
+                <h2 className="post-heading">{section.heading}</h2>
+                {section.blocks.map((block, bIdx) => {
+                  if (block.type === 'p') {
+                    return (
+                      <p key={bIdx} className="post-p">
+                        <RichText text={block.text} />
+                      </p>
+                    );
+                  }
+                  if (block.type === 'table') {
+                    return (
+                      <div key={bIdx} className="post-table-wrap">
+                        <table className="post-table">
+                          {block.caption && <caption className="vh">{block.caption}</caption>}
+                          <thead>
+                            <tr>
+                              {block.head.map((cell) => (
+                                <th key={cell} scope="col">{cell}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {block.rows.map((row) => (
+                              <tr key={row[0]}>
+                                {row.map((cell, cIdx) =>
+                                  cIdx === 0 ? (
+                                    <th key={cIdx} scope="row">{cell}</th>
+                                  ) : (
+                                    <td key={cIdx} data-label={block.head[cIdx]}>{cell}</td>
+                                  )
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+                  const List = block.type;
+                  return (
+                    <List key={bIdx} className={`post-list post-list-${block.type}`}>
+                      {block.items.map((item, iIdx) => (
+                        <li key={iIdx}>
+                          <RichText text={item} />
+                        </li>
+                      ))}
+                    </List>
+                  );
+                })}
+              </section>
+            ))}
+
+            {article.faq && article.faq.length > 0 && (
+              <section className="post-faq" aria-labelledby="post-faq-heading">
+                <h2 id="post-faq-heading" className="post-heading">
+                  Questions people ask us
+                </h2>
+                <dl>
+                  {article.faq.map((faqItem, idx) => (
+                    <div key={idx} className="post-faq-item">
+                      <dt>{faqItem.q}</dt>
+                      <dd>{faqItem.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
+            {article.elsewhere && article.elsewhere.length > 0 && (
+              <section className="post-elsewhere" aria-labelledby="post-elsewhere-heading">
+                <h2 id="post-elsewhere-heading" className="post-heading">
+                  Find USTART online
+                </h2>
+                {article.elsewhere.map((group) => (
+                  <div key={group.label} className="post-elsewhere-group">
+                    <h3>{group.label}</h3>
+                    <ul>
+                      {group.links.map((link) => (
+                        <li key={link.href}>
+                          <SmartLink href={link.href} className="post-elsewhere-link">
+                            {link.label}
+                            <span aria-hidden="true">{isExternal(link.href) ? ' ↗' : ' →'}</span>
+                          </SmartLink>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
-              </div>
-            </section>
-          )}
+              </section>
+            )}
+
+            <p className="post-signoff">
+              <span aria-hidden="true">— </span>Written in Gurugram by the people building USTART.
+            </p>
+          </div>
 
           {/* Conversion path out of an informational page */}
-          <aside className="article-cta">
+          <aside className="article-cta post-cta">
             <h2>Ordering in Delhi NCR?</h2>
             <p>
               USTART shows the real menu price with no surge pricing and nothing added at the last
@@ -103,25 +239,18 @@ export const ArticlePage: React.FC<{ article: Article }> = ({ article }) => {
               </Link>
             </div>
           </aside>
-
-          {related.length > 0 && (
-            <section className="article-related">
-              <h2 className="article-subheading">Keep Reading</h2>
-              <div className="blog-grid">
-                {related.map((rel) => (
-                  <div key={rel.id} className="blog-card" data-cat={rel.category}>
-                    <span className="tag">{rel.tag}</span>
-                    <h4>{rel.title}</h4>
-                    <p>{rel.directAnswer}</p>
-                    <Link to={`/blog/${rel.id}`} className="read-more">
-                      Read More →
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
         </div>
+
+        {related.length > 0 && (
+          <section className="post-related">
+            <h2 className="post-heading">Keep reading</h2>
+            <div className="blog-grid">
+              {related.map((rel) => (
+                <BlogCard key={rel.id} article={rel} />
+              ))}
+            </div>
+          </section>
+        )}
       </article>
 
       <Footer />

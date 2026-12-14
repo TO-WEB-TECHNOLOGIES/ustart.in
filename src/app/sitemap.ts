@@ -28,7 +28,7 @@ const ROUTE_UPDATED: Record<string, string> = {
   '/': '2026-11-05',
   '/food-delivery': '2026-11-05',
   '/about': '2026-08-18',
-  '/blog': '2026-08-18',
+  // '/blog' is not listed here - its lastmod is derived from the articles below.
   '/careers': '2026-08-18',
   '/contact': '2026-08-18',
   '/elite': '2026-08-18',
@@ -42,11 +42,23 @@ const ROUTE_UPDATED: Record<string, string> = {
   '/terms': '2026-01-19',
 };
 
+/**
+ * The blog index changes whenever a post is published or materially updated, so
+ * its lastmod is the newest article date - still traceable to content, never
+ * to the build clock. ISO dates compare correctly as strings.
+ */
+const BLOG_INDEX_UPDATED = articles.reduce(
+  (latest, article) => (article.updatedAt > latest ? article.updatedAt : latest),
+  '2026-08-18'
+);
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = Object.entries(ROUTE_UPDATED).map(([path, updated]) => ({
-    url: `${SITE_URL}${path === '/' ? '' : path}`,
-    lastModified: updated,
-  }));
+  const staticRoutes = Object.entries({ ...ROUTE_UPDATED, '/blog': BLOG_INDEX_UPDATED }).map(
+    ([path, updated]) => ({
+      url: `${SITE_URL}${path === '/' ? '' : path}`,
+      lastModified: updated,
+    })
+  );
 
   const blogRoutes = articles.map((article) => ({
     url: `${SITE_URL}/blog/${article.id}`,

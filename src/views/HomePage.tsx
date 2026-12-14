@@ -697,7 +697,7 @@ export const HomePage: React.FC = () => {
         <div className="who"><span className="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><div className="who-text"><span className="name">Sandeep Yadav</span><span className="role">Delivery Partner · DLF Phase 3</span></div></div>
       </div>
     </div>
-    <div className="stats-strip reveal">
+    <div className="stats-strip reveal" id="stats">
       <div className="stat"><span className="n" data-target="5000">0</span><span className="l">RESTAURANT PARTNERS</span></div>
       <div className="stat"><span className="n" data-target="4000">0</span><span className="l">DOWNLOADS</span></div>
       <div className="stat"><span className="n">4.6★</span><span className="l">RATING</span></div>

@@ -477,14 +477,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .blog-section{padding:70px 24px;position:relative;}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1040px;margin:0 auto 14px;}
 @media(max-width:880px){.blog-grid{grid-template-columns:1fr;max-width:480px;}}
-.blog-card{position:relative;background:var(--paper-bright);border:2px solid var(--navy);border-radius:4px;padding:22px 20px;box-shadow:var(--paper-shadow);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;}
-.blog-card:hover{transform:translateY(-7px) rotate(-0.5deg);box-shadow:0 20px 36px -14px rgba(15,36,65,0.3);}
-.blog-card .folder-clip{background:linear-gradient(180deg,var(--peach),var(--orange-dark));}
-.blog-card .tag{font-family:'Manrope',sans-serif;font-size:10.5px;font-weight:700;color:var(--orange-dark);letter-spacing:0.05em;margin-bottom:10px;display:block;}
-.blog-card h4{font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;line-height:1.25;margin-bottom:10px;color:var(--navy);}
-.blog-card p{font-size:13.5px;line-height:1.55;color:var(--slate);margin-bottom:14px;}
-.blog-card .read-more{font-family:'Manrope',sans-serif;font-weight:700;font-size:12.5px;color:var(--navy);border-bottom:2px solid var(--orange);padding-bottom:2px;display:inline-block;transition:color .2s,border-color .2s;}
-.blog-card:hover .read-more{color:var(--orange-dark);border-color:var(--orange-dark);}
 
 /* ===== RIDE WITH US / PARTNER WITH US (exact, from career.html) ===== */
 .premium-cta-section{padding:80px 24px 90px;position:relative;background:#F7EFDD;}
@@ -3435,12 +3427,11 @@ footer.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;hei
 .featured-post-text .tag{font-family:'Manrope',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:0.1em;color:var(--peach);text-transform:uppercase;background:rgba(255,159,67,0.14);border:1px solid rgba(255,159,67,0.3);padding:5px 12px;border-radius:3px;display:inline-block;margin-bottom:16px;}
 .featured-post-text h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.25;margin-bottom:12px;}
 .featured-post-text p{font-family:'Manrope',sans-serif;font-size:14.5px;color:rgba(201,210,222,0.78);line-height:1.6;margin-bottom:20px;}
+.featured-post-meta{font-family:'Manrope',sans-serif;font-size:12.5px !important;font-weight:600;letter-spacing:0.01em;color:rgba(201,210,222,0.72) !important;margin:-4px 0 10px !important;font-variant-numeric:tabular-nums;}
 .featured-post-text .read-more{font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;color:var(--orange);border-bottom:2px solid var(--orange);padding-bottom:2px;}
 
 /* ===== CATEGORY FILTER STRIP ===== */
-.blog-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto 48px;padding:0 24px;}
-.blog-filter-pill{font-family:'Manrope',sans-serif;font-weight:700;font-size:12.5px;color:var(--navy);background:var(--paper-bright);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;transition:all .2s;}
-.blog-filter-pill.active,.blog-filter-pill:hover{background:var(--navy);color:var(--paper);border-color:var(--navy);}
+/* Blog filters / cards: see the BLOG CARDS block further down. */
 
 .newsletter-section{padding:20px 0 90px;}
 .newsletter-card{max-width:760px;margin:0 auto;padding:0 24px;}
@@ -3753,7 +3744,459 @@ footer.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;hei
   .locality-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
 
-/* Collapsed blog cards stay in the DOM so their links remain crawlable - 
+/* ===================================================================
+   BLOG CARDS, FILTERS & ARTICLE META
+   Calm, material-like cards: soft paper surface, one hairline border,
+   a lift on hover and an instant press-down on :active (feedback on
+   pointer-down, not release). Shared by /blog, "Keep Reading" and the
+   city / NCR hub pages via components/BlogCard.tsx.
+   =================================================================== */
+
+.blog-card {
+  --chip: var(--orange-dark);
+  --chip-bg: rgba(255, 159, 67, 0.13);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-bright);
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  box-shadow: var(--soft-shadow);
+  transition:
+    transform .35s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .35s cubic-bezier(.2, .8, .2, 1),
+    border-color .25s ease;
+}
+.blog-card[data-cat='City & Culture'] { --chip: var(--teal-dark, #3d7568); --chip-bg: rgba(83, 153, 135, 0.14); }
+.blog-card[data-cat='Restaurants'] { --chip: var(--terracotta); --chip-bg: rgba(192, 86, 63, 0.12); }
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 36, 65, 0.18);
+  box-shadow: 0 2px 0 rgba(15, 36, 65, 0.04), 0 26px 44px -22px rgba(15, 36, 65, 0.38);
+}
+/* Instant, short press - the response starts the moment the pointer goes down. */
+.blog-card:active {
+  transform: translateY(-1px) scale(0.985);
+  transition-duration: .1s;
+}
+.blog-card:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.28), var(--soft-shadow);
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.blog-card-chip {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chip);
+  background: var(--chip-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.blog-card-date {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+.blog-card-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.blog-card-excerpt {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--slate);
+  margin: 0 0 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.blog-card-link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  transition: color .2s ease;
+}
+/* Stretch the single real link over the whole card. */
+.blog-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.blog-card-link:focus-visible { outline: none; }
+.blog-card-arrow { display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.blog-card:hover .blog-card-link { color: var(--orange-dark); }
+.blog-card:hover .blog-card-arrow { transform: translateX(4px); }
+
+/* Index grid: short, calm stagger once the grid scrolls into view. Uses an
+   animation with backwards fill (not .reveal's !important transform) so the
+   hover lift still works after the entrance finishes. */
+.blog-listing-section .blog-grid { margin-bottom: 0; }
+.blog-grid-stagger:not(.is-in) .blog-card { opacity: 0; }
+.blog-grid-stagger.is-in .blog-card {
+  animation: blogCardIn .55s cubic-bezier(.2, .8, .2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes blogCardIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Filters - a translucent segmented control. */
+.blog-filters {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: calc(100% - 48px);
+  margin: 0 auto 44px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.62);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--card-line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 24px -16px rgba(15, 36, 65, 0.3);
+}
+.blog-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.005em;
+  color: var(--navy);
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 16px;
+  transition: background-color .25s cubic-bezier(.2, .8, .2, 1), color .25s ease, transform .1s ease-out;
+}
+.blog-filter-pill:hover { background: rgba(15, 36, 65, 0.06); }
+.blog-filter-pill:active { transform: scale(0.96); }
+.blog-filter-pill.active {
+  background: var(--navy);
+  color: var(--paper-bright);
+  box-shadow: 0 6px 14px -8px rgba(15, 36, 65, 0.6);
+}
+.blog-filter-count {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 36, 65, 0.08);
+  text-align: center;
+}
+.blog-filter-pill.active .blog-filter-count { background: rgba(253, 251, 247, 0.18); }
+@media (max-width: 600px) {
+  .blog-filters { border-radius: 18px; }
+  .blog-filter-pill { padding: 7px 12px; font-size: 12.5px; }
+}
+
+/* View more */
+.blog-viewmore-wrap { display: flex; justify-content: center; margin-top: 34px; }
+.blog-viewmore-btn {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  background: var(--paper-bright);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 12px 24px;
+  box-shadow: var(--soft-shadow);
+  transition: transform .1s ease-out, box-shadow .3s ease, border-color .2s ease;
+}
+.blog-viewmore-btn:hover { border-color: rgba(15, 36, 65, 0.24); }
+.blog-viewmore-btn:active { transform: scale(0.97); }
+
+/* Article page: Published · Updated · read time */
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  margin: -12px 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--card-line);
+}
+.article-meta > span + span::before { content: '·'; margin: 0 10px; color: rgba(84, 93, 106, 0.6); }
+.article-meta time { color: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-card, .blog-card-arrow, .blog-filter-pill, .blog-viewmore-btn { transition: box-shadow .2s ease, border-color .2s ease, background-color .2s ease, color .2s ease; }
+  .blog-card:hover, .blog-card:active, .blog-filter-pill:active, .blog-viewmore-btn:active { transform: none; }
+  .blog-card:hover .blog-card-arrow { transform: none; }
+  .blog-grid-stagger .blog-card { animation: none !important; opacity: 1 !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .blog-filters { background: var(--paper-bright); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .blog-card { border: 2px solid var(--navy); }
+  .blog-card-date, .article-meta { color: var(--navy); }
+}
+
+/* ===================================================================
+   BLOG POST (editorial layout) - ArticlePage only.
+   Deliberately not reusing the boxed .article-* callouts (those stay for
+   locality / cuisine / city pages). Here structure comes from type,
+   rhythm and whitespace: a single reading column, a serif body, a pull
+   quote instead of a callout box, hairlines instead of panels.
+   =================================================================== */
+
+.post { --post-serif: var(--font-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; padding-top: 56px; }
+.post-column { max-width: 680px; margin: 0 auto; padding: 0 24px 40px; }
+
+.post-breadcrumb {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  font-family: 'Manrope', sans-serif; font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.02em; color: var(--slate);
+  margin-bottom: 28px;
+}
+.post-breadcrumb a { color: var(--slate); transition: color .2s ease; }
+.post-breadcrumb a:hover { color: var(--orange-dark); }
+.post-breadcrumb span[aria-hidden] { color: rgba(84, 93, 106, 0.45); }
+
+/* Byline */
+.post-byline { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+.post-avatar {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--paper-bright);
+  box-shadow: 0 0 0 1px var(--card-line), 0 6px 14px -8px rgba(15, 36, 65, 0.35);
+}
+.post-byline-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); line-height: 1.3; }
+.post-byline-meta {
+  font-family: 'Manrope', sans-serif; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.01em; color: var(--slate); font-variant-numeric: tabular-nums; line-height: 1.4;
+}
+
+/* Small uppercase label, used above the pull quote */
+.post-label {
+  font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-dark);
+  margin-bottom: 12px;
+}
+
+/* The short answer - a pull quote with a single warm rule, no box. */
+.post-answer { position: relative; padding: 2px 0 2px 26px; margin: 0 0 44px; }
+.post-answer::before {
+  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px;
+  border-radius: 3px; background: linear-gradient(180deg, var(--orange), var(--peach));
+}
+.post-answer-text {
+  font-family: var(--post-serif); font-optical-sizing: auto;
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.6rem); font-weight: 500; font-style: italic;
+  line-height: 1.42; letter-spacing: -0.012em; color: var(--navy);
+  text-wrap: pretty;
+}
+
+/* Body copy */
+.post-prose p {
+  font-family: var(--post-serif); font-optical-sizing: auto;
+  font-size: 1.1875rem; line-height: 1.75; letter-spacing: 0; color: #22324a;
+  margin: 0 0 1.25em; text-wrap: pretty; hanging-punctuation: first;
+}
+.post-prose p:first-child::first-letter {
+  float: left; font-family: var(--post-serif); font-weight: 600;
+  font-size: 3.6em; line-height: 0.82; margin: 0.09em 0.1em 0 0;
+  color: var(--orange-dark);
+}
+
+/* Section headings */
+.post-heading {
+  font-family: 'Manrope', sans-serif; font-weight: 800;
+  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem);
+  line-height: 1.2; letter-spacing: -0.02em; color: var(--navy);
+  margin: 56px 0 20px;
+}
+
+/* Takeaways - numbered, separated by hairlines rather than boxed. */
+.post-takeaways ol { list-style: none; margin: 0; padding: 0; }
+.post-takeaways li {
+  display: grid; grid-template-columns: 44px 1fr; align-items: baseline;
+  padding: 16px 0; border-top: 1px solid var(--card-line);
+  font-family: var(--post-serif); font-size: 1.125rem; line-height: 1.55; color: var(--navy);
+}
+.post-takeaways li:last-child { border-bottom: 1px solid var(--card-line); }
+.post-takeaway-num {
+  font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 13px;
+  letter-spacing: 0.04em; color: var(--orange-dark); font-variant-numeric: tabular-nums;
+}
+
+/* FAQ - reads like a conversation: bold question, serif answer. */
+.post-faq dl { margin: 0; }
+.post-faq-item { padding: 18px 0; border-top: 1px solid var(--card-line); }
+.post-faq-item:last-child { border-bottom: 1px solid var(--card-line); }
+.post-faq dt {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.0625rem;
+  line-height: 1.4; letter-spacing: -0.005em; color: var(--navy); margin-bottom: 6px;
+}
+.post-faq dd { margin: 0; font-family: var(--post-serif); font-size: 1.0625rem; line-height: 1.65; color: #3b4658; }
+
+.post-signoff {
+  margin: 48px 0 0; font-family: var(--post-serif); font-style: italic;
+  font-size: 1.0625rem; color: var(--slate);
+}
+
+/* CTA: keeps the navy surface but softens it into a rounded, glowing note. */
+.post-cta {
+  position: relative; overflow: hidden; border-radius: 24px; margin: 56px 0 0;
+  padding: 32px 32px 30px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 159, 67, 0.22), transparent 55%),
+    var(--navy);
+  box-shadow: 0 30px 60px -30px rgba(15, 36, 65, 0.6);
+}
+.post-cta h2 { font-size: 22px; letter-spacing: -0.015em; }
+.post-cta p a { color: var(--peach); text-decoration: underline; text-decoration-color: rgba(244, 183, 111, 0.4); text-underline-offset: 3px; }
+.post-cta .btn { border-radius: 999px; }
+.post-cta .btn:active { transform: scale(0.97); transition-duration: .1s; }
+
+/* Related posts get a wider stage than the reading column. */
+.post-related { max-width: 1040px; margin: 72px auto 0; padding: 0 24px; }
+.post-related .post-heading { margin-top: 0; }
+.post-related .blog-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); max-width: none; margin: 0; }
+
+/* Reading progress - a hairline of warm colour across the very top. */
+.reading-progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 300; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+}
+.reading-progress.is-active { opacity: 1; }
+.reading-progress-bar {
+  height: 100%; transform-origin: 0 50%; transform: scaleX(0); will-change: transform;
+  background: linear-gradient(90deg, var(--orange), var(--peach));
+  border-radius: 0 3px 3px 0;
+}
+
+@media (max-width: 600px) {
+  .post { padding-top: 40px; }
+  .post-column { padding: 0 20px 32px; }
+  .post-prose p { font-size: 1.125rem; line-height: 1.7; }
+  .post-answer { padding-left: 20px; }
+  .post-cta { padding: 26px 22px; border-radius: 20px; }
+}
+@media (prefers-contrast: more) {
+  .post-prose p, .post-faq dd, .post-byline-meta, .post-breadcrumb a { color: var(--navy); }
+}
+
+/* Long-form sections (author byline, body sections, table, lists, links) */
+.post-avatar-initials {
+  font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+  color: var(--paper-bright);
+}
+.post-avatar:has(.post-avatar-initials) { background: linear-gradient(135deg, var(--orange), var(--terracotta)); }
+.post-byline-org { font-weight: 500; color: var(--slate); }
+
+.post-section .post-p,
+.post-list li {
+  font-family: var(--post-serif); font-optical-sizing: auto;
+  font-size: 1.1875rem; line-height: 1.75; color: #22324a; text-wrap: pretty;
+}
+.post-section .post-p { margin: 0 0 1.1em; }
+.post-section a,
+.post-elsewhere-link {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 159, 67, 0.55);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.post-section a:hover,
+.post-elsewhere-link:hover { color: var(--orange-dark); text-decoration-color: var(--orange-dark); }
+
+/* Numbered advice list - same orange numerals as the takeaways */
+.post-list { margin: 0 0 1.2em; padding: 0; list-style: none; counter-reset: post-step; }
+.post-list li { position: relative; padding-left: 40px; margin-bottom: 0.6em; }
+.post-list-ol li { counter-increment: post-step; }
+.post-list-ol li::before {
+  content: counter(post-step, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.42em;
+  font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+  color: var(--orange-dark); font-variant-numeric: tabular-nums;
+}
+.post-list-ul li::before {
+  content: ''; position: absolute; left: 8px; top: 0.7em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--orange);
+}
+
+/* Charges table - open rows with hairlines, no grid of boxes. */
+.post-table-wrap { margin: 8px 0 1.4em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.post-table { width: 100%; border-collapse: collapse; font-family: 'Manrope', sans-serif; font-size: 14.5px; line-height: 1.45; }
+.post-table thead th {
+  text-align: left; font-weight: 800; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--slate); padding: 0 14px 10px 0; border-bottom: 1.5px solid var(--navy);
+}
+.post-table tbody th,
+.post-table td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--card-line); }
+.post-table tbody th { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.post-table td { color: #3b4658; }
+.post-table tbody tr { transition: background-color .2s ease; }
+.post-table tbody tr:hover { background: rgba(255, 159, 67, 0.06); }
+
+@media (max-width: 600px) {
+  /* Stack each charge into a small labelled group instead of a cramped 3-column table. */
+  .post-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .post-table, .post-table tbody, .post-table tr, .post-table th, .post-table td { display: block; }
+  .post-table tbody tr { padding: 14px 0; border-bottom: 1px solid var(--card-line); }
+  .post-table tbody th, .post-table td { padding: 0; border: 0; white-space: normal; }
+  .post-table tbody th { font-size: 15.5px; margin-bottom: 6px; }
+  .post-table td { font-size: 14px; margin-top: 4px; }
+  .post-table td::before {
+    content: attr(data-label) ': '; font-weight: 700; color: var(--slate);
+  }
+  .post-section .post-p, .post-list li { font-size: 1.125rem; line-height: 1.7; }
+}
+
+/* Find USTART online */
+.post-elsewhere-group { padding: 16px 0; border-top: 1px solid var(--card-line); display: grid; grid-template-columns: 200px 1fr; gap: 8px 20px; }
+.post-elsewhere-group:last-child { border-bottom: 1px solid var(--card-line); }
+.post-elsewhere-group h3 {
+  font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.5; color: var(--slate);
+}
+.post-elsewhere-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.post-elsewhere-link { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 600px) { .post-elsewhere-group { grid-template-columns: 1fr; } }
+
+/* Homepage stats strip is a deep-link target (#stats) - clear the fixed header. */
+#stats { scroll-margin-top: 120px; }
+
+/* Collapsed blog cards stay in the DOM so their links remain crawlable -
    display:none hides them from users without hiding them from a crawler
    reading the HTML. Do not replace this with array slicing. */
 .blog-card-hidden { display: none; }

@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { PageHero } from '../components/PageHero';
 import { Footer } from '../components/Footer';
+import { BlogCard } from '../components/BlogCard';
 import { Link } from '../router';
 import { cities, ncrFaqs, ncrIntro } from '@/content/locations';
 import { articles } from '@/content/blog';
@@ -91,14 +92,7 @@ export const NcrHubPage: React.FC = () => {
               <h2 className="article-subheading">Reading on Delhi NCR</h2>
               <div className="blog-grid">
                 {ncrArticles.map((article) => (
-                  <div key={article.id} className="blog-card" data-cat={article.category}>
-                    <span className="tag">{article.tag}</span>
-                    <h4>{article.title}</h4>
-                    <p>{article.directAnswer}</p>
-                    <Link to={`/blog/${article.id}`} className="read-more">
-                      Read More →
-                    </Link>
-                  </div>
+                  <BlogCard key={article.id} article={article} />
                 ))}
               </div>
             </section>
