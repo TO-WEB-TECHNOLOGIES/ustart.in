@@ -38,7 +38,7 @@ export interface Article {
   title: string;
   /** <title> override when the H1 is too long for search results. '| USTART' is appended by the layout. */
   metaTitle?: string;
-  /** Named writer. Omit for team-written posts - the byline then reads "The USTART team". */
+  /** Named writer, credited at the end of the post. Omit for team-written posts - the top byline then reads "The USTART team". */
   author?: { name: string };
   tag: string;
   category: ArticleCategory;
@@ -590,6 +590,155 @@ export const articles: Article[] = [
     ],
     publishedAt: '2026-12-14',
     updatedAt: '2026-12-14',
+  },
+  {
+    id: 'how-food-delivery-time-works',
+    title: 'Why Does My Food Delivery Take Longer Than Expected? How Delivery Time Really Works',
+    metaTitle: 'Why Food Delivery Takes Longer Than Expected',
+    author: { name: 'Garima Singh' },
+    tag: '⏱️ City & Culture',
+    category: 'City & Culture',
+    description:
+      'Your app said 25 minutes, your food took 45. Here is how food delivery time is calculated, what causes delays, and how to get your order faster.',
+    // Secondary: food delivery time, how delivery ETA works, fast food delivery Gurugram.
+    targetKeyword: 'why is my food delivery late',
+    directAnswer:
+      'Food delivery time is the sum of three parts: how long the restaurant takes to prepare your order, how long it takes to assign a rider, and how long the ride takes. The time shown in the app is an estimate. Delays usually come from a busy kitchen, few riders nearby, traffic, rain or a long distance between you and the restaurant.',
+    introduction: [
+      '"Arriving in 25 minutes" sounds simple. But behind that number are several moving parts, and any one of them can slip. Once you know how it works, it is much easier to pick orders that arrive on time.',
+    ],
+    keyTakeaways: [
+      'Delivery time = preparation time + rider assignment + travel time.',
+      'Peak hours, rain and long distances cause most delays.',
+      'Ordering from nearby kitchens is the simplest way to get food faster.',
+    ],
+    sections: [
+      {
+        heading: 'The three parts of every delivery',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'The three stages of a food delivery and what slows each one down',
+            head: ['Stage', 'What happens', 'What slows it down'],
+            rows: [
+              ['1. Preparation', 'The kitchen accepts and cooks your order', 'Rush hour, large orders, dishes that take long to cook'],
+              ['2. Rider assignment', 'The app finds a rider near the restaurant', 'Few riders available, bad weather, late night'],
+              ['3. Travel', 'The rider picks up and rides to you', 'Distance, traffic, hard-to-find addresses, gated societies'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Why the time in the app changes',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The first estimate is based on typical conditions. As your order moves, the app updates it with real information: the kitchen marking food ready, a rider being assigned, and live traffic. That is why "25 minutes" can quietly become "40 minutes" after you have paid.',
+          },
+        ],
+      },
+      {
+        heading: 'The most common reasons food arrives late',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'The kitchen is overloaded. At 1 pm and 9 pm, popular restaurants may be cooking dozens of orders at once.',
+              'No rider is free nearby. Your food may be ready and waiting for pickup.',
+              'The restaurant is far away. A kitchen 8 km away will almost always take longer than one 2 km away.',
+              'Rain and traffic. Gurugram roads during monsoon or office rush slow every ride.',
+              'Address problems. Missing tower numbers or gate instructions cost riders minutes.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How to get your food faster',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Order from [restaurants close to you](/blog/how-hyperlocal-delivery-is-changing-food-ordering).',
+              'Order a little before peak lunch and dinner times.',
+              'Choose dishes that are quick to make, like rolls, rice bowls or sandwiches.',
+              'Add clear address details: tower, floor, gate number and a landmark.',
+              'Keep your phone reachable so the rider can call if needed.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How USTART approaches delivery speed',
+        blocks: [
+          {
+            type: 'p',
+            text: 'USTART is a [Gurugram food delivery](/food-delivery/gurgaon) app that uses optimized routes for faster deliveries, with a focus on local, nearby kitchens. And if your order does take a little longer on a rainy day, you will not pay extra for it: USTART has no surge pricing and no rain fees.',
+          },
+          {
+            type: 'p',
+            // Draft said 4.8★; kept in sync with the homepage stats strip it links to.
+            text: 'Customers rate USTART [4.6★](/#stats). See the [USTART FAQ](/#faq), or read our guide on [rain fees, surge pricing and peak charges](/blog/rain-fees-surge-pricing-peak-charges).',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How is food delivery time calculated?',
+        a: "It adds up the restaurant's preparation time, the time to assign a rider and the travel time to you.",
+      },
+      {
+        q: 'Why does the delivery time change after I order?',
+        a: 'The app updates the estimate with live information about the kitchen, rider and traffic.',
+      },
+      {
+        q: 'Why is my food late when the restaurant is close?',
+        a: 'The kitchen may be busy or no rider may be free at that moment.',
+      },
+      {
+        q: 'How can I get food delivered faster?',
+        a: 'Order from nearby kitchens, avoid peak times and give clear address details.',
+      },
+      {
+        q: 'Does USTART charge extra for delays in rain?',
+        a: 'No. USTART has no rain fees or surge pricing.',
+      },
+    ],
+    elsewhere: [
+      {
+        label: 'Follow us',
+        links: [
+          { label: 'Instagram: @ustart.in', href: SOCIAL_LINKS.instagram },
+          { label: 'LinkedIn: USTART', href: SOCIAL_LINKS.linkedin },
+        ],
+      },
+      {
+        label: 'What the team is saying about USTART',
+        links: [
+          { label: 'LinkedIn post 1', href: 'https://lnkd.in/p/diES2UDc' },
+          { label: 'LinkedIn post 2', href: 'https://lnkd.in/p/dqX89QvG' },
+          { label: 'LinkedIn post 3', href: 'https://lnkd.in/p/dsVzqAJG' },
+        ],
+      },
+      {
+        label: 'Watch creators try USTART',
+        links: [
+          { label: 'Creator reel', href: 'https://www.instagram.com/reel/Dg1xaebNUes/' },
+          { label: 'Creator post 1', href: 'https://www.instagram.com/p/DfCfOEfSdvy/' },
+          { label: 'Creator post 2', href: 'https://www.instagram.com/p/Df9sf05s48P/' },
+        ],
+      },
+      {
+        label: 'Order now',
+        links: [
+          { label: 'Download on Google Play', href: PLAY_STORE_URL },
+          { label: 'Download on the App Store', href: APP_STORE_URL },
+          { label: 'More from the USTART blog', href: '/blog' },
+        ],
+      },
+    ],
+    publishedAt: '2026-12-24',
+    updatedAt: '2026-12-24',
   },
 ];
 

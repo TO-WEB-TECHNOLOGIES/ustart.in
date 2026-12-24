@@ -52,26 +52,18 @@ export const ArticlePage: React.FC<{ article: Article }> = ({ article }) => {
             <span>{article.category}</span>
           </nav>
 
-          {/* Byline. Visible dates match datePublished / dateModified in the Article JSON-LD. */}
+          {/* Dateline. Visible dates match datePublished / dateModified in the Article JSON-LD.
+              A named writer is credited at the end of the post instead of here. */}
           <div className="post-byline">
-            <span className="post-avatar" aria-hidden="true">
-              {article.author ? (
-                <span className="post-avatar-initials">{initials(article.author.name)}</span>
-              ) : (
+            {!article.author && (
+              <span className="post-avatar" aria-hidden="true">
                 <img src="/favicon.svg" alt="" width={22} height={22} />
-              )}
-            </span>
+              </span>
+            )}
             <div>
-              <p className="post-byline-name">
-                {article.author ? (
-                  <>
-                    {article.author.name}
-                    <span className="post-byline-org"> · USTART, Gurugram</span>
-                  </>
-                ) : (
-                  'The USTART team, Gurugram'
-                )}
-              </p>
+              {!article.author && (
+                <p className="post-byline-name">The USTART team, Gurugram</p>
+              )}
               <p className="post-byline-meta">
                 <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
                 {article.updatedAt !== article.publishedAt && (
@@ -177,14 +169,12 @@ export const ArticlePage: React.FC<{ article: Article }> = ({ article }) => {
                 <h2 id="post-faq-heading" className="post-heading">
                   Questions people ask us
                 </h2>
-                <dl>
-                  {article.faq.map((faqItem, idx) => (
-                    <div key={idx} className="post-faq-item">
-                      <dt>{faqItem.q}</dt>
-                      <dd>{faqItem.a}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {article.faq.map((faqItem, idx) => (
+                  <div key={idx} className="post-faq-item">
+                    <h3 className="post-faq-q">{faqItem.q}</h3>
+                    <p className="post-faq-a">{faqItem.a}</p>
+                  </div>
+                ))}
               </section>
             )}
 
@@ -211,9 +201,24 @@ export const ArticlePage: React.FC<{ article: Article }> = ({ article }) => {
               </section>
             )}
 
-            <p className="post-signoff">
-              <span aria-hidden="true">— </span>Written in Gurugram by the people building USTART.
-            </p>
+            {article.author ? (
+              <div className="post-byline post-byline-end">
+                <span className="post-avatar" aria-hidden="true">
+                  <span className="post-avatar-initials">{initials(article.author.name)}</span>
+                </span>
+                <div>
+                  <p className="post-byline-meta">Written by</p>
+                  <p className="post-byline-name">
+                    {article.author.name}
+                    <span className="post-byline-org"> · USTART, Gurugram</span>
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <p className="post-signoff">
+                <span aria-hidden="true">— </span>Written in Gurugram by the people building USTART.
+              </p>
+            )}
           </div>
 
           {/* Conversion path out of an informational page */}

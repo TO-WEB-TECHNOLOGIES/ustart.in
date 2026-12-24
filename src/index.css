@@ -135,9 +135,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
    uses the shared <Header /> (.subnav-*, defined further down), so those rules
    are gone. */
 .btn{font-family:'Manrope',sans-serif;font-weight:700;font-size:14.5px;letter-spacing:0.01em;padding:12px 22px;border-radius:8px;border:1.5px solid var(--navy);transition:transform .18s,box-shadow .18s,background .18s;display:inline-flex;align-items:center;gap:8px;}
-.btn-solid{background:var(--orange);color:var(--navy);box-shadow:0 10px 22px -10px rgba(15,36,65,0.5);}
-.btn-solid:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(15,36,65,0.55);}
-.btn-solid:active{transform:translateY(0);box-shadow:0 6px 14px -8px rgba(15,36,65,0.5);}
+.btn-solid,.btn-primary{background:var(--orange);color:var(--navy);box-shadow:0 10px 22px -10px rgba(15,36,65,0.5);}
+.btn-solid:hover,.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(15,36,65,0.55);}
+.btn-solid:active,.btn-primary:active{transform:translateY(0);box-shadow:0 6px 14px -8px rgba(15,36,65,0.5);}
 .btn-outline{background:transparent;color:var(--navy);box-shadow:none;}
 .btn-outline:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(15,36,65,0.3);background:var(--navy);color:var(--paper);}
 .btn-gold{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--gold-bright),var(--gold) 55%,var(--gold-dark));color:var(--navy);border:2px solid rgba(15,36,65,0.55);box-shadow:3px 3px 0 rgba(15,36,65,0.6),0 10px 22px -8px rgba(232,194,106,0.5);}
@@ -4058,14 +4058,13 @@ footer.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;hei
 }
 
 /* FAQ - reads like a conversation: bold question, serif answer. */
-.post-faq dl { margin: 0; }
 .post-faq-item { padding: 18px 0; border-top: 1px solid var(--card-line); }
 .post-faq-item:last-child { border-bottom: 1px solid var(--card-line); }
-.post-faq dt {
+.post-faq-q {
   font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.0625rem;
   line-height: 1.4; letter-spacing: -0.005em; color: var(--navy); margin-bottom: 6px;
 }
-.post-faq dd { margin: 0; font-family: var(--post-serif); font-size: 1.0625rem; line-height: 1.65; color: #3b4658; }
+.post-faq-a { margin: 0; font-family: var(--post-serif); font-size: 1.0625rem; line-height: 1.65; color: #3b4658; }
 
 .post-signoff {
   margin: 48px 0 0; font-family: var(--post-serif); font-style: italic;
@@ -4111,7 +4110,7 @@ footer.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;hei
   .post-cta { padding: 26px 22px; border-radius: 20px; }
 }
 @media (prefers-contrast: more) {
-  .post-prose p, .post-faq dd, .post-byline-meta, .post-breadcrumb a { color: var(--navy); }
+  .post-prose p, .post-faq-a, .post-byline-meta, .post-breadcrumb a { color: var(--navy); }
 }
 
 /* Long-form sections (author byline, body sections, table, lists, links) */
@@ -4121,6 +4120,7 @@ footer.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;hei
 }
 .post-avatar:has(.post-avatar-initials) { background: linear-gradient(135deg, var(--orange), var(--terracotta)); }
 .post-byline-org { font-weight: 500; color: var(--slate); }
+.post-byline-end { margin: 48px 0 0; }
 
 .post-section .post-p,
 .post-list li {

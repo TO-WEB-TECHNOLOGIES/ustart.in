@@ -57,6 +57,7 @@ export const Footer: React.FC = () => {
                 the partner URL as a pathname and would fall through to the 404 case. */}
             <a href={PARTNER_URL}>Partner Your Restaurant</a>
             <Link to="/careers">Become a Delivery Partner</Link>
+            <Link to="/partner-privacy">Restaurant Partner Policies</Link>
           </div>
           <div className="col">
             <h5>ORDER</h5>

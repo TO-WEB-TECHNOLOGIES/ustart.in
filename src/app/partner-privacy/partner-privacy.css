@@ -1,0 +1,58 @@
+/*
+ * Route-scoped overrides for /partner-privacy: the same rule set as
+ * src/app/terms/terms.css, which documents why each rule exists.
+ *
+ * Kept as its own file because it is scoped purely by being imported from this
+ * route's layout.tsx. Do not import it anywhere else.
+ */
+
+html,
+html *,
+html ::before,
+html ::after {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+html a {
+  color: revert-layer;
+  text-decoration: revert-layer;
+}
+
+html button {
+  font-family: revert-layer;
+  cursor: revert-layer;
+  border: revert-layer;
+  background: revert-layer;
+}
+
+html img {
+  max-width: revert-layer;
+  display: revert-layer;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: #FDFBF7;
+  color: #443D38;
+  overflow-x: visible;
+  position: static;
+}
+
+body::before {
+  content: none;
+}
+
+section {
+  position: static;
+  z-index: auto;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: revert;
+  outline-offset: revert;
+}
