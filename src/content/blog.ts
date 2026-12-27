@@ -740,6 +740,166 @@ export const articles: Article[] = [
     publishedAt: '2026-12-24',
     updatedAt: '2026-12-24',
   },
+  {
+    id: 'order-team-lunch-office-gurugram',
+    title: 'How to Order Team Lunch for Your Office in Gurugram (Without the Chaos)',
+    metaTitle: 'How to Order Team Lunch for Your Office in Gurugram',
+    author: { name: 'Garima Singh' },
+    tag: '🍱 City & Culture',
+    category: 'City & Culture',
+    description:
+      'Ordering lunch for your whole team? A simple step-by-step guide to office food orders in Gurugram, from headcount and budget to dietary needs and timing.',
+    // Secondary: team lunch delivery Gurgaon, bulk food order for office, corporate food delivery Gurugram.
+    targetKeyword: 'office lunch order gurugram',
+    directAnswer:
+      'To order team lunch for your office, confirm the headcount and budget per person a day ahead, collect dietary needs (veg, Jain, non-veg, allergies), pick one or two restaurants that can handle a large order, and place the order 60 to 90 minutes before lunch. Choose dishes that travel well and come in shareable portions.',
+    introduction: [
+      'Team lunches are great for morale. Planning them is not. Someone is vegetarian, someone is Jain, two people are on a diet, the food arrives at 2:30 pm, and the bill is higher than expected. Here is a simple process that takes the stress out of it.',
+    ],
+    keyTakeaways: [
+      'Lock headcount, budget and dietary needs before choosing food.',
+      'Order early: large orders take longer to cook.',
+      'Shareable, sturdy dishes work best for offices.',
+    ],
+    sections: [
+      {
+        heading: 'Step-by-step: planning an office lunch order',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Confirm the headcount the day before, and add one or two extra portions.',
+              'Set a budget per person, including delivery and other fees.',
+              'Collect dietary needs with a quick form or chat poll: veg, non-veg, Jain, vegan, allergies.',
+              'Pick one or two restaurants that can handle a large order. Call ahead for orders over 15 to 20 people.',
+              'Choose the menu: a mix of veg and non-veg, one rice dish, breads and a dessert.',
+              'Order 60 to 90 minutes before lunch, and earlier on busy days.',
+              'Share delivery details clearly: building, tower, floor, reception instructions and a contact number.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What to order for a team',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Foods that work well for office lunches and foods to avoid',
+            head: ['Works well', 'Avoid'],
+            rows: [
+              ['Biryani and rice bowls', 'Dishes that get soggy, like fries or dosas'],
+              ['Dal, paneer and chicken curries with rotis', 'Very spicy dishes only some people enjoy'],
+              ['Combo meals and thalis', 'Lots of separate small orders'],
+              ['Wraps and sandwiches for quick lunches', 'Food that needs reheating'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Handling dietary needs properly',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Label veg and non-veg clearly, or ask the restaurant to pack them separately.',
+              'Order Jain and vegan meals as separate items, not as "special instructions" only.',
+              'Ask about allergens like nuts and dairy if anyone has allergies.',
+              'Keep at least one light option for people who prefer simple food.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Keeping the budget in check',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Combos and thalis give the best value per person.',
+              'One large order usually costs less in fees than many individual orders.',
+              'Check the full bill for [platform fees, packaging and surge](/blog/why-food-delivery-bills-increase-at-checkout) before you pay.',
+              'Avoid ordering at exactly 1 pm on apps that charge [peak fees](/blog/rain-fees-surge-pricing-peak-charges).',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Looking for individual lunch options instead? See our guide to the [best lunch delivery options in Cyber City](/blog/best-lunch-delivery-cyber-city-gurgaon).',
+          },
+        ],
+      },
+      {
+        heading: 'Ordering team lunch with USTART',
+        blocks: [
+          {
+            type: 'p',
+            text: 'USTART is a [Gurugram food delivery](/food-delivery/gurgaon) app built for honest pricing: menu prices match what restaurants charge offline, with no hidden fees and no surge at lunch rush. For office admins, that means the budget you plan is the bill you get.',
+          },
+          {
+            type: 'p',
+            // Draft said 4.8★; kept in sync with the homepage stats strip it links to.
+            text: 'Customers rate USTART [4.6★](/#stats). See the [USTART FAQ](/#faq) to check [delivery to your office](/office-lunch-delivery).',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How early should I order lunch for my office?',
+        a: '60 to 90 minutes before lunch, and earlier for orders over 20 people.',
+      },
+      {
+        q: 'How do I handle different dietary needs in a team order?',
+        a: 'Collect them in advance, order Jain and vegan meals separately and label veg and non-veg clearly.',
+      },
+      {
+        q: 'What food is best for office lunches?',
+        a: 'Biryani, rice bowls, curries with rotis, thalis and wraps.',
+      },
+      {
+        q: 'How can I keep a team lunch within budget?',
+        a: 'Choose combos, place one large order and check the full bill for extra fees.',
+      },
+      {
+        q: 'Does USTART charge peak fees at lunchtime?',
+        a: 'No. USTART has no surge or peak-hour pricing.',
+      },
+    ],
+    elsewhere: [
+      {
+        label: 'Follow us',
+        links: [
+          { label: 'Instagram: @ustart.in', href: SOCIAL_LINKS.instagram },
+          { label: 'LinkedIn: USTART', href: SOCIAL_LINKS.linkedin },
+        ],
+      },
+      {
+        label: 'What the team is saying about USTART',
+        links: [
+          { label: 'LinkedIn post 1', href: 'https://lnkd.in/p/diES2UDc' },
+          { label: 'LinkedIn post 2', href: 'https://lnkd.in/p/dqX89QvG' },
+          { label: 'LinkedIn post 3', href: 'https://lnkd.in/p/dsVzqAJG' },
+        ],
+      },
+      {
+        label: 'Watch creators try USTART',
+        links: [
+          { label: 'Creator reel', href: 'https://www.instagram.com/reel/Dg1xaebNUes/' },
+          { label: 'Creator post 1', href: 'https://www.instagram.com/p/DfCfOEfSdvy/' },
+          { label: 'Creator post 2', href: 'https://www.instagram.com/p/Df9sf05s48P/' },
+        ],
+      },
+      {
+        label: 'Order now',
+        links: [
+          { label: 'Download on Google Play', href: PLAY_STORE_URL },
+          { label: 'Download on the App Store', href: APP_STORE_URL },
+          { label: 'More from the USTART blog', href: '/blog' },
+        ],
+      },
+    ],
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+  },
 ];
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = ['Fairness', 'City & Culture', 'Restaurants'];
