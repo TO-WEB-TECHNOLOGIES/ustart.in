@@ -94,7 +94,7 @@ export const ContactPage: React.FC = () => {
         <div className="cic-body">
           <span className="icon">🤝</span>
           <h4>Restaurant Partnerships</h4>
-          <p>Want to list your restaurant on USTART?<br /><a href="mailto:partners@ustart.in">partners@ustart.in</a></p>
+          <p>Want to list your restaurant on USTART?<br /><a href="mailto:partner@ustart.in">partner@ustart.in</a></p>
         </div>
       </div>
       <div className="contact-info-card">

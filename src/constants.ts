@@ -16,7 +16,7 @@ export const SITE_NAME = 'USTART';
 export const LEGAL_ENTITY = 'Toweb Technology Private Limited';
 
 export const SUPPORT_EMAIL = 'support@ustart.in';
-export const PARTNERS_EMAIL = 'partners@ustart.in';
+export const PARTNERS_EMAIL = 'partner@ustart.in';
 
 /**
  * Partner portal. `partners.` (plural) 301s to `partner.` (singular) - link the

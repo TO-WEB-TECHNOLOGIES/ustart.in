@@ -900,6 +900,157 @@ export const articles: Article[] = [
     publishedAt: '2026-12-27',
     updatedAt: '2026-12-27',
   },
+  {
+    id: 'new-years-eve-food-delivery-gurugram',
+    title: "Ordering Food on New Year's Eve in Gurugram: How to Avoid Delays and Extra Charges",
+    metaTitle: "New Year's Eve Food Delivery in Gurugram: Tips to Avoid Delays",
+    author: { name: 'Garima Singh' },
+    tag: '🎉 City & Culture',
+    category: 'City & Culture',
+    description:
+      "New Year's Eve is one of the busiest nights for food delivery. Here is how to order in Gurugram without long waits, cancelled orders or surprise charges.",
+    // Secondary: NYE party food order Gurgaon, food delivery on 31st December, late night food delivery Gurugram.
+    targetKeyword: "new year's eve food delivery gurugram",
+    directAnswer:
+      "To order food smoothly on New Year's Eve in Gurugram, place your order before 8 pm, choose restaurants close to you, order in one large batch instead of several small ones, and check the final bill for surge or late-night fees. After 9 pm, kitchens and riders are stretched thin, so delays and cancellations become much more likely.",
+    introduction: [
+      "New Year's Eve is one of the busiest nights of the year for food delivery. House parties, society get-togethers and late-night cravings all hit at the same time. If you are planning to order in on 31st December, a little planning will save you a cold dinner at 12:30 am.",
+    ],
+    keyTakeaways: [
+      'Order early: before 8 pm is the safe window.',
+      'Nearby restaurants and simple dishes arrive faster.',
+      'Check for surge and late-night fees before you pay.',
+    ],
+    sections: [
+      {
+        heading: "Why New Year's Eve orders get delayed",
+        blocks: [
+          {
+            type: 'table',
+            caption: "Common New Year's Eve delivery problems and why they happen",
+            head: ['Problem', 'Why it happens on 31st'],
+            rows: [
+              ['Long wait times', 'Kitchens get far more orders than on a normal night'],
+              ['No rider available', 'Demand peaks just as many riders take the night off'],
+              ['Traffic and road closures', 'Party crowds near Cyber Hub, Sector 29 and Golf Course Road'],
+              ['Cancelled orders', 'Restaurants pause orders when they cannot keep up'],
+              ['Higher bills', 'Some apps add surge or late-night fees at peak times'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "A simple New Year's Eve ordering plan",
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Decide the menu by the afternoon. Agree on what everyone wants before the party starts.',
+              'Place the main order between 6 pm and 8 pm. This is before the late rush.',
+              'Order everything in one go. One big order is faster and cheaper than three small ones.',
+              'Pick restaurants within a short distance. [Shorter rides beat traffic](/blog/how-food-delivery-time-works).',
+              'Keep a backup option ready. Save a second restaurant in case your first choice pauses orders.',
+              'Stock snacks and drinks earlier in the day. Do not rely on a midnight order for basics.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Food that holds up at a party',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Travels well: biryani, kebabs, tikkas, rolls, momos, pizza, pasta',
+              'Gets soggy or cold fast: fries, dosas, crispy starters, anything with ice cream',
+              'Easy to share: family-size biryani, platters and combo boxes',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Check your bill before you pay',
+        blocks: [
+          {
+            type: 'p',
+            text: 'On busy nights, some apps add surge, peak or late-night charges on top of delivery and platform fees. Before you confirm, open the [full bill breakdown](/blog/why-food-delivery-bills-increase-at-checkout) and make sure you know what you are paying for. Our guide on [rain fees, surge pricing and peak charges](/blog/rain-fees-surge-pricing-peak-charges) explains each one.',
+          },
+        ],
+      },
+      {
+        heading: "Ordering with USTART on New Year's Eve",
+        blocks: [
+          {
+            type: 'p',
+            // TODO: draft asks for USTART's delivery hours on 31st December here.
+            text: 'USTART is a [Gurugram food delivery](/food-delivery/gurgaon) app with one rule that matters a lot on 31st December: the price stays the same at midnight as it does at noon. There is no surge pricing and [no hidden late-night fee](/late-night-food-delivery), and menu prices match what restaurants charge offline.',
+          },
+          {
+            type: 'p',
+            // Draft said 4.8★; kept in sync with the homepage stats strip it links to.
+            text: 'Customers rate USTART [4.6★](/#stats). See the [USTART FAQ](/#faq) to check delivery in your area.',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best time to order food on New Year's Eve?",
+        a: 'Between 6 pm and 8 pm, before the late-night rush.',
+      },
+      {
+        q: "Why are orders cancelled on New Year's Eve?",
+        a: 'Restaurants pause orders when their kitchens are overloaded.',
+      },
+      {
+        q: 'Do food delivery apps charge more on 31st December?',
+        a: 'Some add surge or late-night fees at peak times. Always check the final bill.',
+      },
+      {
+        q: "What food is best to order for a New Year's party?",
+        a: 'Biryani, kebabs, rolls, momos and pizza travel well and are easy to share.',
+      },
+      {
+        q: "Does USTART charge extra on New Year's Eve?",
+        a: 'No. USTART has no surge pricing or late-night fees.',
+      },
+    ],
+    elsewhere: [
+      {
+        label: 'Follow us',
+        links: [
+          { label: 'Instagram: @ustart.in', href: SOCIAL_LINKS.instagram },
+          { label: 'LinkedIn: USTART', href: SOCIAL_LINKS.linkedin },
+        ],
+      },
+      {
+        label: 'What the team is saying about USTART',
+        links: [
+          { label: 'LinkedIn post 1', href: 'https://lnkd.in/p/diES2UDc' },
+          { label: 'LinkedIn post 2', href: 'https://lnkd.in/p/dqX89QvG' },
+          { label: 'LinkedIn post 3', href: 'https://lnkd.in/p/dsVzqAJG' },
+        ],
+      },
+      {
+        label: 'Watch creators try USTART',
+        links: [
+          { label: 'Creator reel', href: 'https://www.instagram.com/reel/Dg1xaebNUes/' },
+          { label: 'Creator post 1', href: 'https://www.instagram.com/p/DfCfOEfSdvy/' },
+          { label: 'Creator post 2', href: 'https://www.instagram.com/p/Df9sf05s48P/' },
+        ],
+      },
+      {
+        label: 'Order now',
+        links: [
+          { label: 'Download on Google Play', href: PLAY_STORE_URL },
+          { label: 'Download on the App Store', href: APP_STORE_URL },
+          { label: 'More from the USTART blog', href: '/blog' },
+        ],
+      },
+    ],
+    publishedAt: '2026-12-28',
+    updatedAt: '2026-12-28',
+  },
 ];
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = ['Fairness', 'City & Culture', 'Restaurants'];
