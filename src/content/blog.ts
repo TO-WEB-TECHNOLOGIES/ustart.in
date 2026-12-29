@@ -1051,6 +1051,171 @@ export const articles: Article[] = [
     publishedAt: '2026-12-28',
     updatedAt: '2026-12-28',
   },
+  {
+    id: 'how-much-food-to-order-for-a-party',
+    title: 'How Much Food to Order for a House Party: A Simple Per-Person Guide',
+    metaTitle: 'How Much Food to Order for a House Party (Per-Person Guide)',
+    author: { name: 'Garima Singh' },
+    tag: '🥳 City & Culture',
+    category: 'City & Culture',
+    description:
+      'Not sure how much food to order for your party? A simple per-person guide to starters, mains, rice, breads and desserts, so nobody goes hungry.',
+    // Secondary: party food quantity per person, food for 10 people, house party food order Gurugram.
+    // Quantities are rough planning guides, not exact rules - keep that wording when editing.
+    targetKeyword: 'how much food to order for a party',
+    directAnswer:
+      'For a typical Indian house party, plan roughly 2 to 3 starter pieces per item per person, about 150 to 200 g of main course per person, half a plate of rice or biryani per person, 2 to 3 rotis or 1 naan per person, and one dessert serving each. Order about 10% extra for a crowd that eats a lot, and less if the party is mostly snacks and drinks.',
+    introduction: [
+      'Ordering food for a party is a guessing game. Order too little and guests go hungry. Order too much and you are eating leftover paneer for three days. This guide gives you simple, practical numbers so you can order with confidence.',
+    ],
+    keyTakeaways: [
+      'Plan by person, not by dish.',
+      'If there are lots of starters, people eat less main course.',
+      'Late-night parties need less food per person than dinner parties.',
+    ],
+    sections: [
+      {
+        heading: 'Quick per-person guide',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Approximate party food quantities per person and for 10 people',
+            head: ['Food', 'Per person (approx.)', 'For 10 people (approx.)'],
+            rows: [
+              ['Starters (kebabs, tikkas, momos)', '2 to 3 pieces of each item', '2 to 3 plates of each item'],
+              ['Main course (curry, dal, sabzi)', '150 to 200 g total', '3 to 4 full portions'],
+              ['Rice or biryani', 'Half a plate', '4 to 5 full portions'],
+              ['Rotis or naan', '2 to 3 rotis or 1 naan', '25 rotis or 10 to 12 naans'],
+              ['Dessert', '1 serving', '10 to 12 servings'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Restaurant portion sizes vary, so check the description for "serves 2" or "serves 4" before ordering.',
+          },
+        ],
+      },
+      {
+        heading: 'Adjust for your type of party',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Dinner party: use the full guide above.',
+              'Snacks and drinks party: double the starters, halve the main course, skip rice.',
+              'Late-night party (after 10 pm): order about 25% less food overall.',
+              'Kids at the party: count two children as roughly one adult.',
+              'Big eaters or a long party: add about 10% extra.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How to build a balanced party order',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Pick 2 to 3 starters: one veg, one non-veg, one easy finger food.',
+              'Pick 2 mains: one rich curry and one lighter dal or sabzi.',
+              'Add one rice dish: [biryani](/order/biryani) or jeera rice.',
+              'Add breads: rotis go further than naan.',
+              'Finish with one dessert everyone can share.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Tips to save money on party orders',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Order family packs and combos instead of single portions.',
+              'Place one large order instead of several small ones to [save on fees](/blog/how-to-save-money-ordering-food).',
+              'Order before peak hours to avoid [surge charges](/blog/rain-fees-surge-pricing-peak-charges).',
+              'Choose restaurants close by so food arrives hot.',
+            ],
+          },
+          {
+            type: 'p',
+            text: "Planning for 31st December? Read our tips on [ordering food on New Year's Eve in Gurugram](/blog/new-years-eve-food-delivery-gurugram).",
+          },
+        ],
+      },
+      {
+        heading: 'Ordering for parties with USTART',
+        blocks: [
+          {
+            type: 'p',
+            text: 'USTART is a [Gurugram food delivery](/food-delivery/gurgaon) app where menu prices match what restaurants charge offline, with no hidden fees and no surge, even on busy party nights. That makes big party orders easier to budget for: the total you plan is the total you pay.',
+          },
+          {
+            type: 'p',
+            // Keep in sync with the homepage stats strip it links to.
+            text: 'Customers rate USTART [4.6★](/#stats). See the [USTART FAQ](/#faq) to check delivery in your area.',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much food should I order per person for a party?',
+        a: 'Roughly 2 to 3 starter pieces per item, 150 to 200 g of mains, half a plate of rice and 2 to 3 rotis per person.',
+      },
+      {
+        q: 'How much biryani do I need for 10 people?',
+        a: 'About 4 to 5 full portions if there are other dishes, more if biryani is the main dish.',
+      },
+      {
+        q: 'How many starters should I order for a party?',
+        a: 'Two to three types, with 2 to 3 pieces of each per person.',
+      },
+      {
+        q: 'Should I order more food for a late-night party?',
+        a: 'No. People usually eat about 25% less late at night.',
+      },
+      {
+        q: 'Does USTART charge extra for large orders?',
+        a: 'No. USTART has no hidden fees or surge pricing.',
+      },
+    ],
+    elsewhere: [
+      {
+        label: 'Follow us',
+        links: [
+          { label: 'Instagram: @ustart.in', href: SOCIAL_LINKS.instagram },
+          { label: 'LinkedIn: USTART', href: SOCIAL_LINKS.linkedin },
+        ],
+      },
+      {
+        label: 'What the team is saying about USTART',
+        links: [
+          { label: 'LinkedIn post 1', href: 'https://lnkd.in/p/diES2UDc' },
+          { label: 'LinkedIn post 2', href: 'https://lnkd.in/p/dqX89QvG' },
+          { label: 'LinkedIn post 3', href: 'https://lnkd.in/p/dsVzqAJG' },
+        ],
+      },
+      {
+        label: 'Watch creators try USTART',
+        links: [
+          { label: 'Creator reel', href: 'https://www.instagram.com/reel/Dg1xaebNUes/' },
+          { label: 'Creator post 1', href: 'https://www.instagram.com/p/DfCfOEfSdvy/' },
+          { label: 'Creator post 2', href: 'https://www.instagram.com/p/Df9sf05s48P/' },
+        ],
+      },
+      {
+        label: 'Order now',
+        links: [
+          { label: 'Download on Google Play', href: PLAY_STORE_URL },
+          { label: 'Download on the App Store', href: APP_STORE_URL },
+          { label: 'More from the USTART blog', href: '/blog' },
+        ],
+      },
+    ],
+    publishedAt: '2026-12-29',
+    updatedAt: '2026-12-29',
+  },
 ];
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = ['Fairness', 'City & Culture', 'Restaurants'];
